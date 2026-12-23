@@ -1,0 +1,26 @@
+{
+  "destacado": {
+    "titulo": "Caja sorpresa",
+    "accion": "Descárgala gratis",
+    "foto": "img/caja.webp",
+    "url": "https://makerworld.com/es/models/3893634-side-eye-box#profileId-4515276"
+  },
+  "redes": [
+    {
+      "nombre": "MakerWorld",
+      "url": "https://makerworld.com/es/%40ismii_es"
+    },
+    {
+      "nombre": "YouTube",
+      "url": "https://www.youtube.com/@ismii_es/shorts"
+    },
+    {
+      "nombre": "TikTok",
+      "url": "https://www.tiktok.com/@ismii_es"
+    },
+    {
+      "nombre": "Instagram",
+      "url": "https://www.instagram.com/ismii_es/"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+@font-face{font-family:Montserrat;src:url("fuentes/Montserrat.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{--ink:#17241f;--paper:#fbfaf6;--accent:#185841;color:var(--ink);font:600 16px Montserrat,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:#e9ede7;background-image:linear-gradient(#193d2d09 1px,transparent 1px),linear-gradient(90deg,#193d2d09 1px,transparent 1px);background-size:32px 32px}
+.symbols{position:absolute}
+main{width:min(100%,476px);margin:auto;padding:clamp(16px,4vh,42px) 18px 22px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+header img{flex:none;border:2px solid var(--ink);border-radius:50%;background:#fff;object-fit:cover;object-view-box:inset(0 2.5% 5%)}
+h1,h2,p{margin:0}
+h1,h2,small{text-transform:uppercase;font-weight:900}
+h1{font-size:clamp(27px,8vw,40px);line-height:1.04;letter-spacing:-.045em;color:var(--ink)}
+p{font-size:14px;line-height:1.35;margin-top:5px;font-weight:600}
+a{color:inherit;text-decoration:none}
+.modelo,nav a{display:block;border:1px solid #acb7ac;border-radius:12px;overflow:hidden}
+.foto{position:relative;height:clamp(136px,24vh,222px);background:#302638}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 66%}
+small{position:absolute;top:12px;left:12px;background:var(--paper);border-radius:4px;padding:4px 8px;letter-spacing:.07em;font-size:10px}
+.ficha{position:relative;background:var(--paper);padding:10px 52px 12px 14px}
+h2{font-size:clamp(25px,7vw,33px);letter-spacing:-.055em;line-height:1.1}
+.accion{display:inline-block;color:var(--accent);padding:2px 0;margin-top:4px;font-size:14px;font-weight:800}
+.ficha b{position:absolute;right:15px;top:50%;transform:translateY(-50%);font:28px system-ui}
+nav{display:grid;gap:9px;margin-top:16px}
+nav a{display:flex;min-height:49px;align-items:center;gap:13px;padding:8px 16px;background:var(--paper);font-weight:700}
+nav svg{width:24px;height:24px}
+nav b{margin-left:auto;font:20px system-ui}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(hover:hover){a:hover{border-color:var(--accent)}}
