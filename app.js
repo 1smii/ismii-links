@@ -44,6 +44,8 @@ async function cargar() {
 }
 cargar().catch(() => { /* El HTML ya contiene todos los enlaces. */ });
 
+const android = /Android/i.test(navigator.userAgent);
+const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 const enInstagram = /Instagram/i.test(navigator.userAgent);
 document.querySelector('#aviso-instagram').hidden = !enInstagram;
 
@@ -63,3 +65,59 @@ function contarClic(evento) {
 const principal = document.querySelector('main');
 principal.addEventListener('click', contarClic);
 principal.addEventListener('auxclick', contarClic);
+
+// Apertura de las apps en el móvil. Va después de contar el clic.
+const paquetes = new Map([
+  ['www.youtube.com', 'com.google.android.youtube'],
+  ['www.tiktok.com', 'com.zhiliaoapp.musically'],
+  ['www.instagram.com', 'com.instagram.android'],
+]);
+
+function destinoMovil(url) {
+  if (android) {
+    const paquete = paquetes.get(url.hostname);
+    if (!paquete && !(enInstagram && url.hostname === 'makerworld.com')) return;
+    // Sin paquete concreto, Android puede elegir el navegador o la app asociada.
+    const destino = paquete ? 'package=' + paquete + ';' : '';
+    return 'intent://' + url.host + url.pathname + url.search +
+      '#Intent;scheme=https;action=android.intent.action.VIEW;' + destino +
+      'S.browser_fallback_url=' + encodeURIComponent(url.href) + ';end';
+  }
+  if (ios && url.hostname === 'www.youtube.com') return 'vnd.youtube://' + url.host + url.pathname + url.search;
+  if (ios && url.hostname === 'www.instagram.com') {
+    const perfil = url.pathname.match(/^\/([\w.]+)\/?$/);
+    if (perfil) return 'instagram://user?username=' + encodeURIComponent(perfil[1]);
+  }
+  // Instagram retiene los enlaces HTTPS: se pide a iOS que los abra en Safari, que ofrece la app si existe.
+  if (ios && enInstagram && url.hostname !== 'www.instagram.com') return 'x-safari-' + url.href;
+  // Para los demás destinos, iOS gestiona directamente el enlace HTTPS.
+}
+
+let cancelarIntento;
+principal.addEventListener('click', evento => {
+  const enlace = evento.target.closest('a[href]');
+  if (!enlace || evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+  cancelarIntento?.();
+  // La pestaña nueva es solo para el ordenador.
+  if (android || ios) enlace.removeAttribute('target');
+  const url = new URL(enlace.href);
+  const destino = destinoMovil(url);
+  if (!destino) return;
+  evento.preventDefault();
+
+  const temporizador = setTimeout(() => {
+    limpiar();
+    if (!document.hidden) location.assign(url.href);
+  }, 1400);
+  function limpiar() {
+    clearTimeout(temporizador);
+    document.removeEventListener('visibilitychange', cambio);
+    window.removeEventListener('pagehide', limpiar);
+    cancelarIntento = undefined;
+  }
+  function cambio() { if (document.hidden) limpiar(); }
+  cancelarIntento = limpiar;
+  document.addEventListener('visibilitychange', cambio);
+  window.addEventListener('pagehide', limpiar);
+  location.assign(destino);
+});
