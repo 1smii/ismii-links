@@ -1,3 +1,5 @@
+// Modelos en enlaces.json: el primero sale destacado y los tres siguientes, debajo.
+const MAX_ANTERIORES = 3;
 const redes = document.querySelector('nav');
 
 function enlaceWeb(valor) {
@@ -9,6 +11,7 @@ function enlaceWeb(valor) {
 function boton(red) {
   const enlace = document.createElement('a');
   enlace.href = enlaceWeb(red.url);
+  enlace.dataset.nombre = red.nombre;
   enlace.target = '_blank';
   enlace.rel = 'noopener';
   const simbolo = document.getElementById('i-' + red.nombre);
@@ -21,7 +24,7 @@ function boton(red) {
     enlace.append(svg);
   }
   const texto = document.createElement('span');
-  texto.textContent = red.nombre;
+  texto.textContent = red.texto ?? red.nombre;
   const flecha = document.createElement('b');
   flecha.setAttribute('aria-hidden', 'true');
   flecha.textContent = '↗';
@@ -29,17 +32,35 @@ function boton(red) {
   return enlace;
 }
 
+function tarjeta(modelo) {
+  const enlace = document.createElement('a');
+  enlace.className = 'anterior';
+  enlace.href = enlaceWeb(modelo.url);
+  enlace.target = '_blank';
+  enlace.rel = 'noopener';
+  const foto = document.createElement('img');
+  foto.src = modelo.foto;
+  foto.alt = '';
+  const titulo = document.createElement('h3');
+  titulo.textContent = modelo.titulo;
+  enlace.append(foto, titulo);
+  return enlace;
+}
+
 async function cargar() {
   const respuesta = await fetch('enlaces.json', {cache: 'no-cache'});
   if (!respuesta.ok) return;
-  const {destacado, redes: lista} = await respuesta.json();
+  const {modelos: [destacado, ...resto], redes: lista} = await respuesta.json();
   const url = enlaceWeb(destacado.url);
   const botones = lista.map(boton);
+  const tarjetas = resto.slice(0, MAX_ANTERIORES).map(tarjeta);
   const modelo = document.querySelector('.modelo');
   modelo.href = url;
   modelo.querySelector('h2').textContent = destacado.titulo;
-  modelo.querySelector('.accion').textContent = destacado.accion;
   modelo.querySelector('img').src = destacado.foto;
+  const anteriores = document.querySelector('.anteriores');
+  anteriores.hidden = !tarjetas.length;
+  anteriores.querySelector('div').replaceChildren(...tarjetas);
   redes.replaceChildren(...botones);
 }
 cargar().catch(() => { /* El HTML ya contiene todos los enlaces. */ });
@@ -51,8 +72,10 @@ document.querySelector('#aviso-instagram').hidden = !enInstagram;
 
 // Clics en GoatCounter. Se escucha en main porque los botones se regeneran desde enlaces.json.
 function nombreClic(enlace) {
-  const esModelo = enlace.matches('.modelo');
-  const texto = enlace.querySelector(esModelo ? 'h2' : 'span').textContent;
+  const esModelo = enlace.matches('.modelo, .anterior');
+  // Las redes se cuentan por su nombre, aunque el botón muestre otro texto.
+  const texto = esModelo ? enlace.querySelector('h2, h3').textContent
+    : enlace.dataset.nombre ?? enlace.querySelector('span').textContent;
   const limpio = texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   return {path: (esModelo ? 'modelo-' : 'red-') + limpio, title: texto};

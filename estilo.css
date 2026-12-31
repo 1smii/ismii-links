@@ -19,6 +19,12 @@ small{position:absolute;top:12px;left:12px;background:var(--paper);border-radius
 h2{font-size:clamp(25px,7vw,33px);letter-spacing:-.055em;line-height:1.1}
 .accion{display:inline-block;color:var(--accent);padding:2px 0;margin-top:4px;font-size:14px;font-weight:800}
 .ficha b{position:absolute;right:15px;top:50%;transform:translateY(-50%);font:28px system-ui}
+.anteriores{margin-top:16px}
+.anteriores p{margin:0 0 8px;font-size:13px;font-weight:800}
+.anteriores div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:9px}
+.anterior{border:1px solid #acb7ac;border-radius:12px;overflow:hidden;background:var(--paper)}
+.anterior img{display:block;width:100%;height:92px;object-fit:cover;object-position:50% 62%}
+h3{margin:0;padding:8px 10px 9px;font-size:13px;line-height:1.2;font-weight:800}
 nav{display:grid;gap:9px;margin-top:16px}
 nav a{display:flex;min-height:49px;align-items:center;gap:13px;padding:8px 16px;background:var(--paper);font-weight:700}
 nav svg{width:24px;height:24px}

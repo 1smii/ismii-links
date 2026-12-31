@@ -1,14 +1,26 @@
 {
-  "destacado": {
-    "titulo": "Cerdito llavero",
-    "accion": "Descárgalo gratis",
-    "foto": "img/cerdito.webp",
-    "url": "https://makerworld.com/es/models/3949496"
-  },
+  "modelos": [
+    {
+      "titulo": "Gancho de mesa",
+      "foto": "img/gancho.webp",
+      "url": "https://makerworld.com/es/models/3988104"
+    },
+    {
+      "titulo": "Cerdito llavero",
+      "foto": "img/cerdito.webp",
+      "url": "https://makerworld.com/es/models/3949496"
+    },
+    {
+      "titulo": "Caja sorpresa",
+      "foto": "img/caja.webp",
+      "url": "https://makerworld.com/es/models/3893634"
+    }
+  ],
   "redes": [
     {
       "nombre": "MakerWorld",
-      "url": "https://makerworld.com/es/@ismii_es"
+      "url": "https://makerworld.com/es/@ismii_es",
+      "texto": "Ver todos mis modelos"
     },
     {
       "nombre": "YouTube",
